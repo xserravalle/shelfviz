@@ -39,7 +39,7 @@
       </button>
 
       <!-- Desktop 4-Pillar Navigation (Single Row on xl+, Full Balanced Row Below on md-lg) -->
-      <nav class="hidden md:flex order-3 xl:order-2 w-full xl:w-auto xl:flex-1 xl:justify-center items-center gap-1 pt-2 xl:pt-0 border-t xl:border-t-0 border-[var(--card-border)]" aria-label="Primary navigation">
+      <nav class="hidden md:flex order-3 xl:order-2 w-full xl:w-auto xl:flex-1 xl:justify-end items-center gap-1 pt-2 xl:pt-0 border-t xl:border-t-0 border-[var(--card-border)]" aria-label="Primary navigation">
         <div class="sv-nav-item relative" data-menu="inventory" data-open="false">
           <button onclick="navigate('inventory', 'hub')" class="nav-trigger whitespace-nowrap flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs lg:text-sm font-medium transition hover:bg-[var(--secondary)] focus:outline-none focus:ring-2 focus:ring-[#0D8A7B]">
             <svg viewBox="0 0 20 20" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M3 8h14M8 8v8"/></svg>
@@ -95,22 +95,14 @@
           </div>
         </div>
       </nav>
-
-      <!-- Right Utility Cluster: Role Switcher -->
-      <div class="order-2 xl:order-3 flex items-center gap-2 shrink-0">
-        <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--content)] p-0.5 text-xs" role="group" aria-label="Role switcher">
-          <button id="role-manager" onclick="setRole('manager')" class="px-2.5 py-1 rounded-md font-medium transition">Manager</button>
-          <button id="role-associate" onclick="setRole('associate')" class="px-2.5 py-1 rounded-md font-medium transition">Associate</button>
-        </div>
-      </div>
     </header>
 
-    <!-- Breadcrumb + Active Security Context Strip -->
+    <!-- Breadcrumb + Role Switcher Strip -->
     <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-[var(--muted-foreground)]">
       <div id="breadcrumb" class="flex items-center gap-1.5"></div>
-      <div class="flex flex-wrap items-center gap-2">
-        <span id="role-badge" class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--card)]"></span>
-        <span class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--card)]">Hover any top category or click to open its hub</span>
+      <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--content)] p-0.5 text-xs shrink-0" role="group" aria-label="Role switcher">
+        <button type="button" id="role-manager" onclick="setRole('manager')" class="px-2.5 py-1 rounded-md font-medium transition">Manager</button>
+        <button type="button" id="role-associate" onclick="setRole('associate')" class="px-2.5 py-1 rounded-md font-medium transition">Associate</button>
       </div>
     </div>
 
@@ -478,9 +470,6 @@
       document.getElementById('role-associate').className = role === 'associate'
         ? 'px-2.5 py-1 rounded-md font-medium sv-accent-bg transition'
         : 'px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)] transition';
-      document.getElementById('role-badge').textContent = role === 'manager'
-        ? 'Role: Manager · Valuation & exports unlocked'
-        : 'Role: Associate · Wholesale cost stripped server-side';
       if (state.role === 'associate' && (state.page === 'approvals' || state.page === 'audit' || state.page === 'security' || state.page === 'retention')) {
         state.page = state.section === 'warehouse' ? 'profile' : 'hub';
       }
