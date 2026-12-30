@@ -1,0 +1,65 @@
+@import "tailwindcss";
+@source "../../apps/web/public/prototype/index.html";
+
+:root {
+  color-scheme: dark;
+  --background: #0b0f14;
+  --content: #0e141c;
+  --card: #121821;
+  --card-border: #222d3d;
+  --border: #2a3648;
+  --foreground: #eef3f8;
+  --muted-foreground: #96a4b8;
+  --secondary: #1b2432;
+  --secondary-foreground: #dde6f2;
+  --code-foreground: #5eead4;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  --chart-2: #38bdf8;
+  --chart-3: #f59e0b;
+  --chart-4: #a78bfa;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family:
+      Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  button:not(:disabled),
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+.sv-accent {
+  color: #0d8a7b;
+}
+.sv-accent-bg {
+  background-color: #0d8a7b;
+  color: #ffffff;
+}
+.sv-accent-bg:hover {
+  background-color: #0a7064;
+}
+.sv-accent-border {
+  border-color: #0d8a7b;
+}
+.sv-nav-menu {
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition:
+    opacity 140ms ease,
+    transform 140ms ease;
+  white-space: normal;
+}
+.sv-nav-item[data-open="true"] .sv-nav-menu {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}

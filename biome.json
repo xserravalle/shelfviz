@@ -7,7 +7,14 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["apps/**", "packages/**", "!**/dist", "!**/node_modules", "!docs/prototype/**"]
+    "includes": [
+      "apps/**",
+      "packages/**",
+      "!**/dist",
+      "!**/node_modules",
+      "!docs/prototype/**",
+      "!**/public/prototype/**"
+    ]
   },
   "formatter": {
     "enabled": true,

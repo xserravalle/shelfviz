@@ -71,6 +71,14 @@ export function App() {
             <code>@shelfviz/api</code>, and <code>@shelfviz/web</code>. Next up: PostgreSQL/Drizzle
             schema with Row-Level Security, opaque session auth, and live Warehouse API endpoints.
           </p>
+          <div className="hero-actions">
+            <a className="btn-primary" href="/prototype/">
+              Open Interactive v0.1 Prototype
+            </a>
+            <span className="hero-note">
+              Synthetic warehouse data stored locally in your browser (no backend required).
+            </span>
+          </div>
         </section>
 
         <section className="grid" aria-label="ShelfViz product pillars">
